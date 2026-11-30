@@ -1,7 +1,8 @@
 package Rota_Gas.Controller;
 
-import Rota_Gas.Entities.Cliente;
+import Rota_Gas.Dto.ClienteDTO;
 import Rota_Gas.Service.ClienteService;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -11,27 +12,30 @@ import java.util.List;
 @RequestMapping("/clientes")
 public class ClienteController {
 
-    private ClienteService clienteService;
+    private final ClienteService clienteService;
+
+    public ClienteController(ClienteService clienteService) {
+        this.clienteService = clienteService;
+    }
 
     @GetMapping
-    public List<Cliente> listar() {
+    public List<ClienteDTO> listar() {
         return clienteService.listarClientes();
     }
 
    @GetMapping("/{id}")
-    public ResponseEntity<Cliente> buscar(@PathVariable Long id) {
+    public ResponseEntity<ClienteDTO> buscar(@PathVariable Long id) {
         return ResponseEntity.ok(clienteService.buscarClientePorId(id));
    }
 
    @PostMapping
-    public Cliente criar (@RequestBody Cliente cliente) {
-        return clienteService.salvarClientes(cliente);
+    public ResponseEntity<ClienteDTO> criar(@RequestBody ClienteDTO dados) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(clienteService.salvarClientes(dados));
    }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Cliente> atualizar(@PathVariable Long id, @RequestBody Cliente dados) {
+    public ResponseEntity<ClienteDTO> atualizar(@PathVariable Long id, @RequestBody ClienteDTO dados) {
         return ResponseEntity.ok(clienteService.atualizarCliente( id, dados));
-
     }
 
     @DeleteMapping("/{id}")
