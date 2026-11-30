@@ -17,7 +17,7 @@ public class Entrega {
     private String complemento;
 
     @OneToOne
-    @JoinColumn(name = "pedido_id", nullable = false)
+    @JoinColumn(name = "pedido_id", nullable = false, unique = true)
     private Pedido pedido;
 
     @ManyToOne

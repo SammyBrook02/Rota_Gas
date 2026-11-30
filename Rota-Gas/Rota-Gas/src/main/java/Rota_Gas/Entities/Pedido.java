@@ -32,7 +32,7 @@ public class Pedido {
     @OneToMany(mappedBy = "pedido", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<ItemPedido> itens = new ArrayList<>();
 
-    @OneToMany(mappedBy = "pedido", cascade = CascadeType.ALL)
+    @OneToOne(mappedBy = "pedido", cascade = CascadeType.ALL, orphanRemoval = true)
     private Entrega entrega;
 
     public Pedido(){
@@ -121,5 +121,8 @@ public class Pedido {
 
     public void setEntrega(Entrega entrega) {
         this.entrega = entrega;
+        if (entrega != null) {
+            entrega.setPedido(this);
+        }
     }
 }
